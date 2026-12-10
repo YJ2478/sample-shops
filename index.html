@@ -17,6 +17,8 @@
   header.nav .logo { font-size:18px; letter-spacing:.15em; }
   header.nav nav a { margin-left:16px; text-decoration:none; font-size:14px; }
   .hero { text-align:center; padding:72px 20px; background:linear-gradient(160deg,var(--soft),var(--bg)); }
+  .hero.photo { background-size:cover; background-position:center; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.65); }
+  .hero.photo h1, .hero.photo .kana { color:#fff; }
   .hero .emoji { font-size:64px; }
   .hero h1 { margin:8px 0 4px; font-size:34px; letter-spacing:.2em; color:var(--head, var(--dark)); }
   .hero .kana { font-size:13px; letter-spacing:.3em; color:var(--accent); }
@@ -71,7 +73,7 @@
 
 <script>
   // ★ チャットの埋め込みURL（GASの埋め込みモードができたら、ここに入れる。空なら「準備中」を表示）
-  const CHAT_URLS = { soba:'https://script.google.com/macros/s/AKfycbxOJST3xVtYYU2LwBqkIOltSPIGukhzDvGNzdYtkrS4TnuEYdNpHegYI_BJ5fSeRdzd/exec?room=reserve&embed=1', cake:'', yoshoku:'', izakaya:'', taiyaki:'https://script.google.com/macros/s/AKfycbxOJST3xVtYYU2LwBqkIOltSPIGukhzDvGNzdYtkrS4TnuEYdNpHegYI_BJ5fSeRdzd/exec'  };
+  const CHAT_URLS = { soba:'https://script.google.com/macros/s/AKfycbxOJST3xVtYYU2LwBqkIOltSPIGukhzDvGNzdYtkrS4TnuEYdNpHegYI_BJ5fSeRdzd/exec?room=reserve&embed=1', cake:'', yoshoku:'', izakaya:'', taiyaki:'https://script.google.com/macros/s/AKfycbxOJST3xVtYYU2LwBqkIOltSPIGukhzDvGNzdYtkrS4TnuEYdNpHegYI_BJ5fSeRdzd/exec?room=taiyaki&embed=1'  };
 
   // ★ 店ごとのデータ（すべて架空）。ここを書き換えれば、別の店舗サイトになる
   const SHOPS = {
@@ -127,6 +129,7 @@
     taiyaki: {
       label:'たい焼き屋', emoji:'🐟', name:'たいやき 福丸', kana:'TAIYAKI FUKUMARU',
       theme:{ bg:'#fff8ea', ink:'#3a2a1c', accent:'#d9822b', dark:'#7a4a1d', soft:'#fbe6c4' },
+      hero:'https://yj2478.github.io/sample-shops/taiyaki-hero.jpg',
       catch:'焼きたて、サクもち。季節のたい焼きも。',
       about:'一匹ずつ丁寧に焼いています。あんこ・カスタード・ハムチーズなど、甘いものからおかず系まで。夏はかき氷、いつでもソフトクリームもどうぞ。ご注文はチャットから、受け取りは店頭で。',
       menu:[
@@ -151,7 +154,12 @@
   root.setProperty('--head', shop.theme.head || shop.theme.dark);
   root.setProperty('--soft', shop.theme.soft);
   document.title = shop.name + '（サンプル）';
-
+  if (shop.hero) {
+    const h = document.querySelector('.hero');
+    h.classList.add('photo');
+    h.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("' + shop.hero + '")';
+    $('heroEmoji').style.display = 'none';
+  }
   // 文章（すべて textContent で入れる）
   const $ = id => document.getElementById(id);
   $('navName').textContent = shop.name;
