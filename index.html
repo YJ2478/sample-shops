@@ -158,7 +158,7 @@
     const h = document.querySelector('.hero');
     h.classList.add('photo');
     h.style.backgroundImage = 'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("' + shop.hero + '")';
-    $('heroEmoji').style.display = 'none';
+    document.getElementById('heroEmoji').style.display = 'none';
   }
   // 文章（すべて textContent で入れる）
   const $ = id => document.getElementById(id);
